@@ -112,3 +112,7 @@ img,video,iframe{max-width:100%}
 @media(max-width:640px){.w-logo-hero{height:190px;object-fit:cover;object-position:center}}
 
 /* Deploy Preview retry: układ mobilny zweryfikowany lokalnie. */
+
+/* Mówią o nas */
+.press-grid{align-items:stretch}.press-card{display:flex;flex-direction:column;min-width:0}.press-meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px!important;font-size:.82rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}.press-meta time{color:#7a4a00}.press-meta span{color:#6b5840}.press-card h3{line-height:1.25;overflow-wrap:break-word}.press-link{margin-top:auto;padding-top:18px}.press-link a{display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+@media(max-width:860px){.press-grid{grid-template-columns:1fr}.press-card{padding:22px}}
