@@ -1,6 +1,10 @@
 [build]
+  command = "echo 'Strona statyczna - brak kroku budowania'"
   publish = "."
   functions = "functions"
+
+  [build.environment]
+    NODE_VERSION = "20"
 
 [[redirects]]
   from = "/api/*"
