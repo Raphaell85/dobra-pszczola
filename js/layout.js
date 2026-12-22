@@ -6,11 +6,11 @@ function getNavHTML(logoPath, waniliaLogoPath) {
   const isWanilia = window.location.pathname.includes('/wanilia/');
   return `
   <div class="brand-switch" aria-label="Wybór marki">
-    <span>Jedno gospodarstwo, dwie marki:</span>
+    <span>Nasze jedno gospodarstwo, dwie marki:</span>
     <a href="${isWanilia ? '../index.html' : 'index.html'}" ${!isWanilia ? 'aria-current="page"' : ''}>🐝 Pasieka</a>
     <a class="wanilia-link" href="${isWanilia ? 'index.html' : 'wanilia/index.html'}" ${isWanilia ? 'aria-current="page"' : ''}>🎂 Wanilia i Migdały</a>
   </div>
-  <nav class="nav" id="main-nav" aria-label="Nawigacja Pasieki Dobra Pszczoła">
+  <nav class="nav" id="main-nav" aria-label="Nawigacja naszej Pasieki Dobra Pszczoła">
     <div class="nav-inner">
 
       <a href="${isWanilia ? '../index.html' : 'index.html'}" class="nav-logo">
@@ -21,7 +21,7 @@ function getNavHTML(logoPath, waniliaLogoPath) {
 
       <ul class="nav-links" id="nav-links">
         <li><a href="${isWanilia ? '../index.html' : 'index.html'}">Strona główna</a></li>
-        <li><a href="${isWanilia ? '../o-nas.html' : 'o-nas.html'}">O pasiece</a></li>
+        <li><a href="${isWanilia ? '../o-nas.html' : 'o-nas.html'}">O nas</a></li>
         <li><a href="${isWanilia ? '../nagrody.html' : 'nagrody.html'}">Nagrody</a></li>
         <li><a href="${isWanilia ? '../sklep.html' : 'sklep.html'}">Katalog 🍯</a></li>
         <li><a href="${isWanilia ? '../jak-kupic.html' : 'jak-kupic.html'}">Jak kupić</a></li>
@@ -59,7 +59,7 @@ function getNavHTML(logoPath, waniliaLogoPath) {
         <span class="total-price" id="cart-total-price">0,00 zł</span>
       </div>
       <p style="font-size:0.78rem;color:#9a7a5a;text-align:center;margin-bottom:12px;">
-        Sprzedaż internetowa będzie dostępna wkrótce.<br>Zamówienia przyjmujemy telefonicznie i e-mailowo.
+        Sprzedaż internetowa będzie dostępna wkrótce.<br>Zadzwoń do nas lub napisz - zamówienia przyjmujemy telefonicznie i e-mailowo.
       </p>
       <button class="btn-checkout" id="cart-checkout-btn" type="button" disabled aria-disabled="true">Sprzedaż internetowa wkrótce</button>
       <a class="btn-secondary cart-order-link" href="${isWanilia ? '../jak-kupic.html' : 'jak-kupic.html'}">Jak zamówić teraz →</a>
@@ -78,7 +78,7 @@ function getFooterHTML(logoPath) {
         <img src="${logoPath}" alt="Pasieka Dobra Pszczoła"
              style="height:80px;width:auto;object-fit:contain;margin-bottom:16px;
                     background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
-        <p>Rodzinna pasieka Małgorzaty i Rafała Zacharskich.<br>
+        <p>Jesteśmy Małgorzata i Rafał Zacharscy i prowadzimy rodzinną pasiekę.<br>
            Naturalny miód z serca Puszczy Iłżeckiej.</p>
         <div class="footer-social" style="margin-top:20px;">
           <a href="https://www.facebook.com/pasiekadobrapszczola/" target="_blank" rel="noopener" title="Facebook Pasieki" aria-label="Facebook Pasieki Dobra Pszczoła" style="font-style:normal;font-weight:900;font-size:1rem;">f</a>
@@ -88,9 +88,9 @@ function getFooterHTML(logoPath) {
         </div>
       </div>
       <div class="footer-col">
-        <h4>Pasieka</h4>
+        <h4>Nasza pasieka</h4>
         <a href="${base}index.html">Strona główna</a>
-        <a href="${base}o-nas.html">O pasiece</a>
+        <a href="${base}o-nas.html">O nas</a>
         <a href="${base}nagrody.html">Nagrody</a>
         <a href="${base}sklep.html">Katalog produktów</a>
         <a href="${base}jak-kupic.html">Jak kupić</a>
@@ -112,7 +112,7 @@ function getFooterHTML(logoPath) {
         <a href="${base}sklep.html#produkt-pierzga">Pierzga pszczela</a>
       </div>
       <div class="footer-col">
-        <h4>Kontakt</h4>
+        <h4>Kontakt z nami</h4>
         <p>📍 Małyszyn Dolny 20<br>27-220 Mirzec<br>woj. świętokrzyskie</p>
         <a href="tel:609239345">📞 609 239 345</a>
         <a href="mailto:dobrapszczola@o2.pl">✉ dobrapszczola@o2.pl</a>
@@ -120,7 +120,7 @@ function getFooterHTML(logoPath) {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Pasieka Dobra Pszczoła • Małyszyn Dolny • Miody z sercem ze Świętokrzyskiego</span>
+      <span>© 2026 Małgorzata i Rafał Zacharscy, Pasieka Dobra Pszczoła • Małyszyn Dolny • Miody z sercem ze Świętokrzyskiego</span>
       <div class="footer-certs">
         <span class="cert-badge">🏆 Perła 2023</span>
         <span class="cert-badge">🍽 Dziedzictwo Kulinarne Świętokrzyskie</span>
@@ -140,7 +140,7 @@ function getCheckoutModalHTML() {
     <div class="checkout-modal sale-soon-modal">
       <span class="perla-badge">Wkrótce</span>
       <h2 id="sale-soon-title">Sprzedaż internetowa będzie dostępna wkrótce</h2>
-      <p class="subtitle">Na razie zamówienia przyjmujemy telefonicznie i e-mailowo. Płatność online nie jest jeszcze aktywna.</p>
+      <p class="subtitle">Na razie zamówienia przyjmujemy telefonicznie i e-mailowo - zadzwoń do nas albo napisz. Płatność online nie jest jeszcze aktywna.</p>
       <div class="sale-soon-actions">
         <a class="btn-primary" href="tel:609239345">📞 Pasieka: 609 239 345</a>
         <a class="btn-secondary" href="mailto:dobrapszczola@o2.pl">✉ dobrapszczola@o2.pl</a>

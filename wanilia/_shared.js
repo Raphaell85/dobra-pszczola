@@ -15,11 +15,11 @@ function waniliaNav(activePage) {
   ).join('');
   return `
   <div class="brand-switch" aria-label="Wybór marki">
-    <span>Jedno gospodarstwo, dwie marki:</span>
+    <span>Prowadzimy jedno gospodarstwo i dwie marki:</span>
     <a href="../index.html">🐝 Pasieka</a>
     <a class="wanilia-link" href="index.html" aria-current="page">🎂 Wanilia i Migdały</a>
   </div>
-  <nav class="nav nav-wanilia" id="main-nav" aria-label="Nawigacja Wanilii i Migdałów">
+  <nav class="nav nav-wanilia" id="main-nav" aria-label="Nasza nawigacja – Wanilia i Migdały">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
         <img src="images/logo-wanilia.png" alt="Wanilia i Migdały"
@@ -43,7 +43,7 @@ function waniliaFooter() {
       <div class="footer-brand">
         <img src="images/logo-wanilia.png" alt="Wanilia i Migdały"
              style="height:56px;width:auto;background:#fff;border-radius:10px;padding:7px 14px;margin-bottom:14px;display:block;">
-        <p>Ciasta, torty i wyroby garmażeryjne<br>z domowych receptur.</p>
+        <p>Jesteśmy Małgorzata i Rafał Zacharscy.<br>Pieczemy ciasta i torty oraz przygotowujemy<br>wyroby garmażeryjne z domowych receptur.</p>
         <p style="margin-top:10px;font-size:0.78rem;color:rgba(255,255,255,0.45);">RHD WNI: 26113513</p>
       </div>
       <div class="footer-col">
@@ -72,12 +72,12 @@ function waniliaFooter() {
         <p>📍 Małyszyn Dolny 20<br>27-220 Mirzec<br>Gmina Mirzec</p>
         <a href="tel:533863133">📞 533 863 133</a>
         <a href="mailto:dobrapszczola@o2.pl">✉ dobrapszczola@o2.pl</a>
-        <a href="https://facebook.com/profile.php?id=100063479624807" target="_blank" rel="noopener">📘 Facebook Wanilii i Migdałów</a>
-        <a href="https://www.facebook.com/pasiekadobrapszczola/" target="_blank" rel="noopener">📘 Facebook Pasieki</a>
+        <a href="https://facebook.com/profile.php?id=100063479624807" target="_blank" rel="noopener">📘 Nasz Facebook – Wanilia i Migdały</a>
+        <a href="https://www.facebook.com/pasiekadobrapszczola/" target="_blank" rel="noopener">📘 Facebook naszej Pasieki</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Wanilia i Migdały • Małgorzata i Rafał Zacharscy • Małyszyn Dolny</span>
+      <span>© 2026 My, Małgorzata i Rafał Zacharscy – Wanilia i Migdały, Małyszyn Dolny</span>
       <div class="footer-certs">
         <span class="cert-badge" style="border-color:rgba(232,24,108,0.4);color:#f090c0;">🏆 Perła 2025</span>
         <span class="cert-badge" style="border-color:rgba(232,24,108,0.4);color:#f090c0;">🍽 Dziedzictwo Kulinarne</span>

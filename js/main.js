@@ -26,7 +26,7 @@ function addToCart(product) {
   saveCart(cart);
   updateCartUI();
   openCart();
-  showToast(`🍯 Dodano do listy. Sprzedaż internetowa wkrótce.`);
+  showToast(`🍯 Dodaliśmy do Twojej listy. Sprzedaż internetowa wkrótce - na razie zadzwoń do nas.`);
 }
 
 function removeFromCart(id) {
@@ -73,8 +73,8 @@ function renderCartItems() {
     container.innerHTML = `
       <div style="text-align:center; padding:48px 24px; color:#9a7a5a;">
         <div style="font-size:3rem; margin-bottom:12px;">📝</div>
-        <p>Twoja lista jest pusta.</p>
-        <a href="sklep.html" style="color:var(--gold); font-weight:700; text-decoration:none;">Zobacz katalog →</a>
+        <p>Twoja lista jest jeszcze pusta. Zobacz nasz katalog i wybierz coś dla siebie.</p>
+        <a href="sklep.html" style="color:var(--gold); font-weight:700; text-decoration:none;">Zobacz nasz katalog →</a>
       </div>`;
     document.getElementById('cart-total-price').textContent = '0,00 zł';
     const emptyBtn=document.getElementById('cart-checkout-btn'); if(emptyBtn) emptyBtn.disabled=true;
@@ -165,7 +165,7 @@ function openCheckout() {
   if (!ONLINE_SALES_ENABLED) { closeCart(); document.getElementById('checkout-overlay')?.classList.add('open'); return; }
   closeCart();
   const cart = getCart();
-  if (cart.length === 0) { showToast('Koszyk jest pusty!'); return; }
+  if (cart.length === 0) { showToast('Twoja lista jest pusta - dodaj coś z naszego katalogu!'); return; }
 
   const summary = document.getElementById('order-summary-lines');
   const total   = document.getElementById('order-total-checkout');
