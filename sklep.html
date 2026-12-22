@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sklep | Pasieka Dobra Pszczoła – Miody i produkty pszczele</title>
-  <meta name="description" content="Kup naturalny miód online – gryczany, spadziowy (Złoto MTP Poznań), akacjowy, lipowy. Dostawa kurierem w Polsce.">
+  <title>Katalog produktów | Pasieka Dobra Pszczoła – sprzedaż internetowa wkrótce</title>
+  <meta name="description" content="Katalog miodów i produktów pszczelich Pasieki Dobra Pszczoła z cenami poglądowymi. Sprzedaż internetowa będzie dostępna wkrótce; zamówienia telefonicznie i e-mailowo.">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,22 +51,33 @@
 
     @media(max-width:820px) { .shop-layout { grid-template-columns:1fr !important; } .shop-sidebar { position:static !important; } }
   </style>
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#3B1F0A">
+  <link rel="canonical" href="https://dobrapszczola.netlify.app/sklep.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Pasieka Dobra Pszczoła i Wanilia i Migdały">
+  <meta property="og:title" content="Sklep | Pasieka Dobra Pszczoła – miody i produkty pszczele">
+  <meta property="og:description" content="Katalog miodów i produktów pszczelich Pasieki Dobra Pszczoła z cenami poglądowymi. Sprzedaż internetowa będzie dostępna wkrótce; zamówienia telefonicznie i e-mailowo.">
+  <meta property="og:url" content="https://dobrapszczola.netlify.app/sklep.html">
+  <meta property="og:image" content="https://dobrapszczola.netlify.app/images/miody/miody.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/rebuild.css">
 </head>
 <body>
 <div id="nav-container"></div>
 
 <div style="background:linear-gradient(135deg,var(--brown),#2d1506);padding:72px 24px 52px;text-align:center;position:relative;overflow:hidden;">
   <div style="position:absolute;right:3%;top:50%;transform:translateY(-50%);font-size:14rem;opacity:0.04;line-height:1;">🍯</div>
-  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);color:#fff;margin-bottom:12px;">🍯 Sklep</h1>
-  <p style="color:rgba(255,255,255,0.68);max-width:480px;margin:0 auto;">Naturalne miody i produkty pszczele prosto od pszczelarza</p>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);color:#fff;margin-bottom:12px;">🍯 Katalog produktów</h1>
+  <p style="color:rgba(255,255,255,0.82);max-width:680px;margin:0 auto;">Naturalne miody i produkty pszczele prosto od pszczelarza. <strong>Sprzedaż internetowa będzie dostępna wkrótce</strong> – na razie zamawiaj telefonicznie lub e-mailowo.</p>
   <div style="width:60px;height:4px;background:var(--gold);border-radius:2px;margin:20px auto 0;"></div>
 </div>
 
-<div class="ship-band">
-  🚚 Darmowa dostawa od 150 zł <span>|</span>
-  📦 Wysyłka kurierem InPost <span>|</span>
-  🔒 Bezpieczna płatność kartą / BLIK (Stripe) <span>|</span>
-  ⏱ Realizacja 2–3 dni robocze
+<div class="ship-band sale-soon-band">
+  <strong>Sprzedaż internetowa będzie dostępna wkrótce</strong> <span>|</span>
+  Ceny w katalogu są poglądowe <span>|</span>
+  Zamówienia: <a href="tel:609239345">609 239 345</a> / <a href="mailto:dobrapszczola@o2.pl">dobrapszczola@o2.pl</a>
 </div>
 
 <section class="section" style="padding-top:44px;">
@@ -75,16 +86,16 @@
       <h3>Filtry</h3>
       <div class="filter-group">
         <label>Kategoria</label>
-        <span class="chip on" data-f="all">Wszystkie</span>
-        <span class="chip" data-f="miod">Miody</span>
-        <span class="chip" data-f="pszczele">Produkty pszczele</span>
+        <button type="button" class="chip on" data-f="all" aria-pressed="true">Wszystkie</button>
+        <button type="button" class="chip" data-f="miod" aria-pressed="false">Miody</button>
+        <button type="button" class="chip" data-f="pszczele" aria-pressed="false">Produkty pszczele</button>
       </div>
       <div class="filter-group">
         <label>Wyróżnienia</label>
-        <span class="chip" data-a="1">Tylko nagradzane 🏆</span>
+        <button type="button" class="chip" data-a="1" aria-pressed="false">Tylko nagradzane 🏆</button>
       </div>
       <div class="sidebar-tel">
-        <p>Wolisz zamówić telefonicznie?</p>
+        <p>Zamów telefonicznie lub e-mailowo. Odbiór i możliwy dowóz ustalamy indywidualnie.</p>
         <a href="tel:609239345">📞 609 239 345</a>
       </div>
     </aside>
@@ -104,13 +115,19 @@
   </div>
 </section>
 
+<section class="rebuild-section alt" id="sezonowe"><div class="rebuild-inner">
+<h2>Dostępność sezonowa i porównanie gramatur</h2>
+<p class="intro">Miód wielokwiatowy wiosenny z Perłą 2023 oraz pyłek pszczeli bywają dostępne poza stałą listą katalogu. Ich zapasy zależą od sezonu, dlatego aktualną dostępność potwierdź telefonicznie: <a href="tel:609239345">609 239 345</a>.</p>
+<div class="card-grid">
+<article class="info-card"><h3>Wielokwiatowy wiosenny</h3><p>Produkt nagrodzony Perłą 2023. Zapytaj o bieżące zapasy i możliwość rezerwacji.</p></article>
+<article class="info-card"><h3>Pyłek pszczeli</h3><p>Dostępność sezonowa. Zapytaj o gramaturę, cenę i termin odbioru.</p></article>
+<article class="info-card"><h3>Gramy i mililitry</h3><p>Przy wariantach w gramach pokazujemy cenę za 100 g. Dla słoików opisanych w mililitrach masa netto wymaga potwierdzenia na etykiecie przed publikacją.</p></article>
+</div></div></section>
 <div id="footer-container"></div>
 <div id="checkout-container"></div>
 
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
-<script src="https://js.stripe.com/v3/"></script>
-<script src="js/stripe.js"></script>
 <script>
 document.getElementById('nav-container').innerHTML = getNavHTML('images/logo-pasieka.png');
 document.getElementById('footer-container').innerHTML = getFooterHTML('images/logo-pasieka.png');
@@ -121,25 +138,25 @@ const PRODUCTS = [
   {
     id:'gryczany', cat:'miod', award:true,
     name:'Miód gryczany',
-    badge:'🥇 Najlepszy w woj. Świętokrzyskim + wyróżnienie MTP',
+    badge:'🥇 Nagroda wojewódzka 2024',
     img:'images/miody/gryczany.webp',
-    desc:'Najlepszy miód w Województwie Świętokrzyskim oraz wyróżnienie na Międzynarodowych Targach Poznańskich. Ciemny, intensywny, bogaty w składniki mineralne.',
+    desc:'Ciemny, intensywny miód gryczany nagrodzony w finale wojewódzkim w 2024 roku.',
     variants:[{label:'450 g',price:40},{label:'900 ml',price:75}]
   },
   {
     id:'spadziowy', cat:'miod', award:true,
     name:'Miód spadziowy iglasty',
-    badge:'🏅 Złoty medal MTP Poznań 2021 i 2024',
+    badge:'🏅 Złote medale 2021 i 2024 • EKOkryształ 2026',
     img:'images/miody/spadziowoiglasty.webp',
-    desc:'Dwukrotny zdobywca złotego medalu na Międzynarodowych Targach Poznańskich (2021 i 2024). Wyjątkowy, ciemny miód leśny ze spadzi drzew iglastych Puszczy Iłżeckiej.',
+    desc:'Ciemny miód leśny ze spadzi drzew iglastych Puszczy Iłżeckiej. Złote medale Smaki Regionów 2021 i 2024 oraz EKOkryształ 2026.',
     variants:[{label:'600 g',price:65},{label:'900 ml',price:100}]
   },
   {
     id:'lipowy', cat:'miod', award:true,
     name:'Miód lipowy',
-    badge:'🎖 Wyróżnienie MTP Poznań',
+    badge:'🎖 Wyróżnienie Smaki Regionów 2022',
     img:'images/miody/lipowy.webp',
-    desc:'Wyróżnienie na Międzynarodowych Targach Poznańskich. Klasyczny biały miód o delikatnym, uspokajającym aromacie kwiatów lipy. Polecany na sen i przeziębienie.',
+    desc:'Wyróżnienie na Międzynarodowych Targach Poznańskich. Jasny miód o delikatnym aromacie kwiatów lipy.',
     variants:[{label:'450 g',price:45},{label:'900 ml',price:80}]
   },
   {
@@ -147,7 +164,7 @@ const PRODUCTS = [
     name:'Miód akacjowy',
     badge:'Naturalny',
     img:'images/miody/akacjowy.webp',
-    desc:'Jasny, płynny miód o delikatnym, kwiatowym smaku. Długo nie krystalizuje. Jeden z najbardziej lubianych przez dzieci.',
+    desc:'Jasny, płynny miód o delikatnym, kwiatowym smaku. Długo nie krystalizuje. Długo pozostaje płynny.',
     variants:[{label:'450 g',price:40},{label:'900 ml',price:75}]
   },
   {
@@ -163,15 +180,15 @@ const PRODUCTS = [
     name:'Miód nektarowo-spadziowy',
     badge:'Wyjątkowy',
     img:'images/miody/spadziowonawlociowy.webp',
-    desc:'Połączenie miodu nektarowego i leśnej spadzi – wyjątkowy smak i aromat. Bogaty w enzymy i składniki mineralne.',
+    desc:'Połączenie miodu nektarowego i leśnej spadzi – wyjątkowy smak i aromat. Łączy smak nektaru i leśnej spadzi.',
     variants:[{label:'900 ml',price:80}]
   },
   {
     id:'rokitnik', cat:'miod', award:false,
     name:'Miód kremowany z rokitnikiem',
-    badge:'Superfood',
+    badge:'Kremowany',
     img:'images/miody/miody.webp',
-    desc:'Delikatny kremowany miód z dodatkiem rokitnika – naturalnego źródła witaminy C. Wyjątkowy smak i właściwości zdrowotne.',
+    desc:'Delikatny kremowany miód z dodatkiem rokitnika i jego charakterystyczną, lekko kwaskową nutą.',
     variants:[{label:'410 g',price:40}]
   },
   {
@@ -179,7 +196,7 @@ const PRODUCTS = [
     name:'Miód kremowany z pyłkiem i propolisem',
     badge:'Premium',
     img:'images/miody/zpylkiemipropolisem.webp',
-    desc:'Kremowany miód wzbogacony o pyłek pszczeli i propolis – naturalne wzmocnienie odporności. Trójwymiarowa moc produktów pszczelich.',
+    desc:'Kremowany miód z dodatkiem pyłku pszczelego i propolisu.',
     variants:[{label:'410 g',price:45}]
   },
   {
@@ -187,7 +204,7 @@ const PRODUCTS = [
     name:'Pierzga pszczela',
     badge:'Fermentowany pyłek',
     img:'images/miody/pierzga.webp',
-    desc:'Sfermentowany pyłek pszczeli – najłatwiej przyswajalna forma pyłku. Naturalny probiotyk i immunostymulator. Rzadki i cenny produkt ula.',
+    desc:'Sfermentowany pyłek pszczeli o intensywnym, lekko kwaskowym smaku.',
     variants:[{label:'180 g',price:60}]
   },
 ];
@@ -215,7 +232,7 @@ function renderShop() {
     `${n} produkt${n===1?'':n<5?'y':'ów'}`;
 
   document.getElementById('pgrid').innerHTML = list.map(p => `
-    <div class="pcard">
+    <div class="pcard" id="produkt-${p.id}">
       <div class="pcard-img">
         <img src="${p.img}" alt="${p.name}" loading="lazy"
              onerror="this.style.display='none';this.parentElement.textContent='🍯'">
@@ -231,10 +248,10 @@ function renderShop() {
             <div class="pv ${i===selVariant[p.id]?'sel':''}"
                  onclick="selV('${p.id}',${i})">
               <strong>${v.price} zł</strong>
-              <span>${v.label}</span>
+              <span>${v.label}</span>${v.label.endsWith(' g') ? `<small>${(v.price/parseInt(v.label)*100).toFixed(2).replace('.',',')} zł / 100 g</small>` : '<small>masa netto do potwierdzenia</small>'}
             </div>`).join('')}
         </div>
-        <button class="btn-add" onclick="doAdd('${p.id}')">🛒 Dodaj do koszyka</button>
+        <button class="btn-add" onclick="doAdd('${p.id}')">📝 Dodaj do listy</button>
       </div>
     </div>`).join('');
 }
@@ -253,12 +270,13 @@ function doAdd(id) {
 
 document.addEventListener('click', e => {
   const fc = e.target.closest('[data-f]');
-  if (fc) { document.querySelectorAll('[data-f]').forEach(c=>c.classList.remove('on')); fc.classList.add('on'); catF=fc.dataset.f; renderShop(); }
+  if (fc) { document.querySelectorAll('[data-f]').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')}); fc.classList.add('on'); fc.setAttribute('aria-pressed','true'); catF=fc.dataset.f; renderShop(); }
   const ac = e.target.closest('[data-a]');
-  if (ac) { awardF=!awardF; ac.classList.toggle('on',awardF); renderShop(); }
+  if (ac) { awardF=!awardF; ac.classList.toggle('on',awardF); ac.setAttribute('aria-pressed',String(awardF)); renderShop(); }
 });
 
 renderShop();
+if (location.hash.startsWith('#produkt-')) setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView({block:'start'}),50);
 </script>
 </body>
 </html>

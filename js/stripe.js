@@ -6,6 +6,7 @@ const STRIPE_PUBLIC_KEY = 'pk_test_REPLACE_WITH_YOUR_STRIPE_PUBLISHABLE_KEY';
 let stripe, cardElement;
 
 function initStripe() {
+  if (typeof ONLINE_SALES_ENABLED !== 'undefined' && !ONLINE_SALES_ENABLED) return;
   if (typeof Stripe === 'undefined') return;
   stripe = Stripe(STRIPE_PUBLIC_KEY);
   const elements = stripe.elements({
@@ -26,6 +27,7 @@ function initStripe() {
 }
 
 async function submitPayment() {
+  if (typeof ONLINE_SALES_ENABLED !== 'undefined' && !ONLINE_SALES_ENABLED) { showToast('Sprzedaż internetowa będzie dostępna wkrótce.'); return; }
   const name    = document.getElementById('checkout-name')?.value.trim();
   const email   = document.getElementById('checkout-email')?.value.trim();
   const address = document.getElementById('checkout-address')?.value.trim();
@@ -104,7 +106,7 @@ async function submitPayment() {
 
 // Mount Stripe when checkout opens
 document.addEventListener('click', e => {
-  if (e.target.closest && e.target.textContent?.includes('Przejdź do kasy')) {
+  if (e.target.closest && e.target.textContent?.includes('Przejdź do kasy') && (typeof ONLINE_SALES_ENABLED === 'undefined' || ONLINE_SALES_ENABLED)) {
     setTimeout(initStripe, 100);
   }
 });

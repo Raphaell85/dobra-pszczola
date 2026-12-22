@@ -1,3 +1,8 @@
+// ─── SPRZEDAŻ INTERNETOWA ─────────────────────────────────────
+// false = katalog i lista produktów, bez checkoutu i płatności online.
+// Włączenie sprzedaży: ustaw true i przywróć formularz płatności w js/layout.js.
+const ONLINE_SALES_ENABLED = false;
+
 // ─── CART STATE ───────────────────────────────────────────────
 const CART_KEY = 'dobraPszczola_cart';
 
@@ -21,7 +26,7 @@ function addToCart(product) {
   saveCart(cart);
   updateCartUI();
   openCart();
-  showToast(`🍯 Dodano do koszyka!`);
+  showToast(`🍯 Dodano do listy. Sprzedaż internetowa wkrótce.`);
 }
 
 function removeFromCart(id) {
@@ -67,11 +72,12 @@ function renderCartItems() {
   if (cart.length === 0) {
     container.innerHTML = `
       <div style="text-align:center; padding:48px 24px; color:#9a7a5a;">
-        <div style="font-size:3rem; margin-bottom:12px;">🛒</div>
-        <p>Twój koszyk jest pusty.</p>
-        <a href="sklep.html" style="color:var(--gold); font-weight:700; text-decoration:none;">Przejdź do sklepu →</a>
+        <div style="font-size:3rem; margin-bottom:12px;">📝</div>
+        <p>Twoja lista jest pusta.</p>
+        <a href="sklep.html" style="color:var(--gold); font-weight:700; text-decoration:none;">Zobacz katalog →</a>
       </div>`;
     document.getElementById('cart-total-price').textContent = '0,00 zł';
+    const emptyBtn=document.getElementById('cart-checkout-btn'); if(emptyBtn) emptyBtn.disabled=true;
     return;
   }
 
@@ -93,6 +99,7 @@ function renderCartItems() {
   `).join('');
 
   const total = getCartTotal();
+  const checkoutBtn=document.getElementById('cart-checkout-btn'); if(checkoutBtn) checkoutBtn.disabled=!ONLINE_SALES_ENABLED;
   document.getElementById('cart-total-price').textContent = total.toFixed(2).replace('.', ',') + ' zł';
 }
 
@@ -155,6 +162,7 @@ function initReveal() {
 
 // ─── CHECKOUT ─────────────────────────────────────────────────
 function openCheckout() {
+  if (!ONLINE_SALES_ENABLED) { closeCart(); document.getElementById('checkout-overlay')?.classList.add('open'); return; }
   closeCart();
   const cart = getCart();
   if (cart.length === 0) { showToast('Koszyk jest pusty!'); return; }

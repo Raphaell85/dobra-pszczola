@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Pasieka Dobra Pszczoła – sklep online",
   "scripts": {
+    "build": "echo 'Strona statyczna - brak kroku budowania'",
     "dev": "netlify dev"
   },
   "dependencies": {
