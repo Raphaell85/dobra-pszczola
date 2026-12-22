@@ -105,19 +105,19 @@
 
         <div class="form-group">
           <label>Imię i nazwisko *</label>
-          <input type="text" id="wn-name" placeholder="Jan Kowalski" required>
+          <input type="text" id="wn-name" name="name" placeholder="Jan Kowalski" required>
         </div>
         <div class="form-group">
           <label>E-mail *</label>
-          <input type="email" id="wn-email" placeholder="jan@email.pl" required>
+          <input type="email" id="wn-email" name="email" placeholder="jan@email.pl" required>
         </div>
         <div class="form-group">
           <label>Telefon</label>
-          <input type="tel" id="wn-phone" placeholder="600 000 000">
+          <input type="tel" id="wn-phone" name="phone" placeholder="600 000 000">
         </div>
         <div class="form-group">
           <label>Czego dotyczy zamówienie?</label>
-          <select id="wn-subject">
+          <select id="wn-subject" name="subject">
             <option>Sernik w kratkę – zamówienie</option>
             <option>Tort okolicznościowy</option>
             <option>Tort weselny</option>
@@ -131,7 +131,7 @@
         </div>
         <div class="form-group">
           <label>Wiadomość *</label>
-          <textarea id="wn-message" placeholder="Np. chciałabym zamówić tort urodzinowy na 40 osób, termin: 15 maja. Proszę o kontakt w celu omówienia szczegółów." required maxlength="5000"></textarea>
+          <textarea id="wn-message" name="message" placeholder="Np. chciałabym zamówić tort urodzinowy na 40 osób, termin: 15 maja. Proszę o kontakt w celu omówienia szczegółów." required maxlength="5000"></textarea>
           <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" id="wanilia-bot-field" tabindex="-1" autocomplete="off"></label></p>
           <p style="font-size:0.78rem;color:#7a5c35">Wysyłając formularz, wyrażasz zgodę na przetwarzanie podanych danych wyłącznie w celu odpowiedzi na wiadomość.</p>
         </div>
