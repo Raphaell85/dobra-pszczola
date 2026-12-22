@@ -24,13 +24,6 @@ function getNavHTML(logoPath, waniliaLogoPath) {
         <li><a href="${isWanilia ? '../o-nas.html' : 'o-nas.html'}">O nas</a></li>
         <li><a href="${isWanilia ? '../nagrody.html' : 'nagrody.html'}">Nagrody</a></li>
         <li><a href="${isWanilia ? '../sklep.html' : 'sklep.html'}">Katalog 🍯</a></li>
-        <li><a href="${isWanilia ? '../jak-kupic.html' : 'jak-kupic.html'}">Jak kupić</a></li>
-                <li><a href="${isWanilia ? '../wydarzenia.html' : 'wydarzenia.html'}">Wydarzenia</a></li>
-        <li><a href="${isWanilia ? '../mowia-o-nas.html' : 'mowia-o-nas.html'}">Mówią o nas</a></li>
-        <li><a href="${isWanilia ? 'index.html' : 'wanilia/index.html'}"
-               style="border:1px solid rgba(212,160,23,0.45);border-radius:6px;padding:6px 12px !important;">
-          ${isWanilia ? '🐝 Pasieka' : '🎂 Wanilia i Migdały'}
-        </a></li>
         <li><a href="${isWanilia ? 'kontakt.html' : 'kontakt.html'}">Kontakt</a></li>
       </ul>
 
@@ -45,6 +38,21 @@ function getNavHTML(logoPath, waniliaLogoPath) {
     </div>
   </nav>
 
+
+  <style>
+    .mobile-callbar{display:none}
+    @media (max-width:860px){
+      .mobile-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,251,243,.97);border-top:1px solid rgba(120,80,20,.25);box-shadow:0 -4px 18px rgba(60,40,0,.15)}
+      .mobile-callbar a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:800;text-decoration:none;font-size:1rem}
+      .mobile-callbar .call{background:#7a4a12;color:#fff}
+      .mobile-callbar .buy{background:#e9b949;color:#3a2703}
+      body{padding-bottom:76px}
+    }
+  </style>
+  <div class="mobile-callbar" aria-label="Szybki kontakt">
+    <a class="call" href="tel:${isWanilia ? '533863133' : '609239345'}">📞 Zadzwoń do nas</a>
+    <a class="buy" href="${isWanilia ? 'oferta.html' : 'sklep.html'}">${isWanilia ? '🎂 Zamów tort' : '🍯 Kup miód'}</a>
+  </div>
   <!-- Cart Drawer -->
   <div class="cart-overlay" id="cart-overlay"></div>
   <div class="cart-drawer" id="cart-drawer">

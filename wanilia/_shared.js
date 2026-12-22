@@ -5,8 +5,6 @@ function waniliaNav(activePage) {
   const pages = [
     { href: 'index.html',   label: 'Strona główna' },
     { href: 'oferta.html',  label: 'Oferta' },
-    { href: 'galeria.html', label: 'Galeria' },
-    { href: '../wydarzenia.html', label: 'Wydarzenia' },
     { href: 'nagrody.html', label: 'Nagrody' },
     { href: 'kontakt.html', label: 'Zamów 🎂' },
   ];
@@ -29,11 +27,25 @@ function waniliaNav(activePage) {
       </a>
       <ul class="nav-links" id="nav-links">
         ${links}
-        <li><a href="../index.html" style="border:1px solid rgba(212,160,23,0.4);border-radius:6px;">🐝 Pasieka</a></li>
       </ul>
       <button class="hamburger" id="hamburger" style="color:#fff;">☰</button>
     </div>
-  </nav>`;
+  </nav>
+  <style>
+    .mobile-callbar{display:none}
+    @media (max-width:860px){
+      .mobile-callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,245,249,.97);border-top:1px solid rgba(176,48,96,.25);box-shadow:0 -4px 18px rgba(80,0,40,.15)}
+      .mobile-callbar a{flex:1;text-align:center;padding:13px 8px;border-radius:12px;font-weight:800;text-decoration:none;font-size:1rem}
+      .mobile-callbar .call{background:#b03060;color:#fff}
+      .mobile-callbar .buy{background:#f6c9dc;color:#5c1030}
+      body{padding-bottom:76px}
+    }
+  </style>
+  <div class="mobile-callbar" aria-label="Szybki kontakt">
+    <a class="call" href="tel:533863133">📞 Zadzwoń do nas</a>
+    <a class="buy" href="oferta.html">🎂 Zamów tort</a>
+  </div>
+`;
 }
 
 function waniliaFooter() {
