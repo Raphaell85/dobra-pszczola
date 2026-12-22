@@ -110,3 +110,5 @@ img,video,iframe{max-width:100%}
 }
 .nav-logo .nav-brand-name{color:#fff}
 @media(max-width:640px){.w-logo-hero{height:190px;object-fit:cover;object-position:center}}
+
+/* Deploy Preview retry: układ mobilny zweryfikowany lokalnie. */
