@@ -6,6 +6,7 @@ function waniliaNav(activePage) {
     { href: 'index.html',   label: 'Strona główna' },
     { href: 'oferta.html',  label: 'Oferta' },
     { href: 'galeria.html', label: 'Galeria' },
+    { href: '../wydarzenia.html', label: 'Wydarzenia' },
     { href: 'nagrody.html', label: 'Nagrody' },
     { href: 'kontakt.html', label: 'Zamów 🎂' },
   ];
@@ -49,6 +50,7 @@ function waniliaFooter() {
         <a href="index.html">Strona główna</a>
         <a href="oferta.html">Oferta</a>
         <a href="galeria.html">Galeria</a>
+        <a href="../wydarzenia.html">Wydarzenia</a>
         <a href="nagrody.html">Nagrody</a>
         <a href="kontakt.html">Kontakt / Zamów</a>
       </div>
