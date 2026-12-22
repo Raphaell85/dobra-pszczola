@@ -5,6 +5,11 @@
 function getNavHTML(logoPath, waniliaLogoPath) {
   const isWanilia = window.location.pathname.includes('/wanilia/');
   return `
+  <div class="brand-switch" aria-label="Wybór marki">
+    <span>Jedno gospodarstwo, dwie marki:</span>
+    <a href="${isWanilia ? '../index.html' : 'index.html'}" ${!isWanilia ? 'aria-current="page"' : ''}>🐝 Pasieka</a>
+    <a class="wanilia-link" href="${isWanilia ? 'index.html' : 'wanilia/index.html'}" ${isWanilia ? 'aria-current="page"' : ''}>🎂 Wanilia i Migdały</a>
+  </div>
   <nav class="nav" id="main-nav">
     <div class="nav-inner">
 
@@ -53,7 +58,7 @@ function getNavHTML(logoPath, waniliaLogoPath) {
       <p style="font-size:0.78rem;color:#9a7a5a;text-align:center;margin-bottom:12px;">
         🚚 Darmowa dostawa od 150 zł
       </p>
-      <button class="btn-checkout" onclick="openCheckout()">Przejdź do kasy →</button>
+      <button class="btn-checkout" id="cart-checkout-btn" onclick="openCheckout()" disabled>Przejdź do kasy →</button>
     </div>
   </div>
   `;
@@ -72,7 +77,8 @@ function getFooterHTML(logoPath) {
         <p>Rodzinna pasieka Małgorzaty i Rafała Zacharskich.<br>
            Naturalny miód z serca Puszczy Iłżeckiej.</p>
         <div class="footer-social" style="margin-top:20px;">
-          <a href="https://www.facebook.com/pasiekadobrapszczola" target="_blank" rel="noopener" title="Facebook" style="font-style:normal;font-weight:900;font-size:1rem;">f</a>
+          <a href="https://www.facebook.com/pasiekadobrapszczola/" target="_blank" rel="noopener" title="Facebook Pasieki" aria-label="Facebook Pasieki Dobra Pszczoła" style="font-style:normal;font-weight:900;font-size:1rem;">f</a>
+          <a href="https://facebook.com/profile.php?id=100063479624807" target="_blank" rel="noopener" title="Facebook Wanilii i Migdałów" aria-label="Facebook Wanilii i Migdałów" style="font-style:normal;font-weight:900;font-size:1rem;">f</a>
           <a href="tel:609239345" title="Zadzwoń">📞</a>
           <a href="mailto:dobrapszczola@o2.pl" title="Email">✉</a>
         </div>
@@ -88,16 +94,16 @@ function getFooterHTML(logoPath) {
       </div>
       <div class="footer-col">
         <h4>Nasze miody</h4>
-        <a href="${base}sklep.html">Miód wielokwiatowy wiosenny</a>
-        <a href="${base}sklep.html">Miód spadziowy iglasty</a>
-        <a href="${base}sklep.html">Miód gryczany</a>
-        <a href="${base}sklep.html">Miód lipowy</a>
-        <a href="${base}sklep.html">Pyłek pszczeli</a>
-        <a href="${base}sklep.html">Pierzga pszczela</a>
+        <a href="${base}sklep.html#sezonowe">Miód wielokwiatowy wiosenny</a>
+        <a href="${base}sklep.html#produkt-spadziowy">Miód spadziowy iglasty</a>
+        <a href="${base}sklep.html#produkt-gryczany">Miód gryczany</a>
+        <a href="${base}sklep.html#produkt-lipowy">Miód lipowy</a>
+        <a href="${base}sklep.html#sezonowe">Pyłek pszczeli</a>
+        <a href="${base}sklep.html#produkt-pierzga">Pierzga pszczela</a>
       </div>
       <div class="footer-col">
         <h4>Kontakt</h4>
-        <p>📍 Małyszyn Dolny 20<br>gmina Mirzec<br>woj. świętokrzyskie</p>
+        <p>📍 Małyszyn Dolny 20<br>27-220 Mirzec<br>woj. świętokrzyskie</p>
         <a href="tel:609239345">📞 609 239 345</a>
         <a href="mailto:dobrapszczola@o2.pl">✉ dobrapszczola@o2.pl</a>
         <a href="${base}wanilia/index.html" style="margin-top:12px;color:#f0c0e0 !important;">🎂 Wanilia i Migdały</a>

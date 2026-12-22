@@ -72,6 +72,7 @@ function renderCartItems() {
         <a href="sklep.html" style="color:var(--gold); font-weight:700; text-decoration:none;">Przejdź do sklepu →</a>
       </div>`;
     document.getElementById('cart-total-price').textContent = '0,00 zł';
+    const emptyBtn=document.getElementById('cart-checkout-btn'); if(emptyBtn) emptyBtn.disabled=true;
     return;
   }
 
@@ -93,6 +94,7 @@ function renderCartItems() {
   `).join('');
 
   const total = getCartTotal();
+  const checkoutBtn=document.getElementById('cart-checkout-btn'); if(checkoutBtn) checkoutBtn.disabled=false;
   document.getElementById('cart-total-price').textContent = total.toFixed(2).replace('.', ',') + ' zł';
 }
 

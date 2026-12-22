@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeria | Wanilia i Migdały</title>
+  <meta name="description" content="Zdjęcia tortów, ciast, wyrobów garmażeryjnych i nagród Wanilii i Migdałów.">
   <link rel="icon" href="../images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +26,18 @@
     @media(max-width:700px) { .masonry{columns:2;} }
     @media(max-width:440px) { .masonry{columns:1;} }
   </style>
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#3B1F0A">
+  <link rel="canonical" href="https://dobrapszczola.netlify.app/wanilia/galeria.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Pasieka Dobra Pszczoła i Wanilia i Migdały">
+  <meta property="og:title" content="Galeria | Wanilia i Migdały">
+  <meta property="og:description" content="Zdjęcia tortów, ciast, wyrobów garmażeryjnych i nagród Wanilii i Migdałów.">
+  <meta property="og:url" content="https://dobrapszczola.netlify.app/wanilia/galeria.html">
+  <meta property="og:image" content="https://dobrapszczola.netlify.app/wanilia/images/torty/tort_okolicznosciowy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/rebuild.css">
 </head>
 <body>
 <div id="w-nav"></div>
@@ -38,13 +51,13 @@
 
 <section class="section">
   <div class="gtabs">
-    <button class="gtab on" onclick="showCat('all',this)">Wszystkie</button>
-    <button class="gtab" onclick="showCat('torty',this)">🎂 Torty</button>
-    <button class="gtab" onclick="showCat('cukiernicze',this)">🍰 Ciasta</button>
-    <button class="gtab" onclick="showCat('garmazeryjne',this)">🥟 Garmażeryjne</button>
-    <button class="gtab" onclick="showCat('chlebki',this)">🍞 Chlebki</button>
-    <button class="gtab" onclick="showCat('perla',this)">🏆 Perła 2025</button>
-    <button class="gtab" onclick="showCat('swiateczne',this)">🎄 Świąteczne</button>
+    <button type="button" class="gtab on" aria-pressed="true" onclick="showCat('all',this)">Wszystkie</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('torty',this)">🎂 Torty</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('cukiernicze',this)">🍰 Ciasta</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('garmazeryjne',this)">🥟 Garmażeryjne</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('chlebki',this)">🍞 Chlebki</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('perla',this)">🏆 Perła 2025</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('swiateczne',this)">🎄 Świąteczne</button>
   </div>
   <div class="masonry" id="gallery-grid"></div>
 </section>
@@ -65,15 +78,17 @@ document.getElementById('w-footer').innerHTML = waniliaFooter();
 initWanilia();
 
 const PHOTOS = [
+  { src:'images/facebook/medal-smaki-regionow-2026.svg', cat:'perla', cap:'Złoty medal Smaki Regionów 2026 za miodownik – zdjęcie z Facebooka Wanilii i Migdałów' },
+  { src:'images/facebook/miodownik-medal-2026.svg', cat:'perla', cap:'Medal Smaki Regionów 2026 i wizytówka Wanilii i Migdałów – zdjęcie z Facebooka' },
   // Torty
   { src:'images/torty/tort_okolicznosciowy.webp',  cat:'torty',       cap:'Tort okolicznościowy' },
-  { src:'images/torty/tort_okolicznosciowy2.webp', cat:'torty',       cap:'Tort urodzinowy' },
-  { src:'images/torty/tort1.webp',                 cat:'torty',       cap:'Tort' },
-  { src:'images/torty/tort2.webp',                 cat:'torty',       cap:'Tort' },
+  { src:'images/torty/tort_okolicznosciowy2.webp', cat:'torty',       cap:'Tort okolicznościowy' },
+  { src:'images/torty/tort1.webp',                 cat:'torty',       cap:'Tort okolicznościowy – realizacja 1' },
+  { src:'images/torty/tort2.webp',                 cat:'torty',       cap:'Tort okolicznościowy – realizacja 2' },
   { src:'images/torty/tort3.webp',                 cat:'torty',       cap:'Tort weselny' },
-  { src:'images/torty/tort4.webp',                 cat:'torty',       cap:'Tort' },
+  { src:'images/torty/tort4.webp',                 cat:'torty',       cap:'Tort okolicznościowy – realizacja 3' },
   { src:'images/torty/tort5.webp',                 cat:'torty',       cap:'Tort na zamówienie' },
-  { src:'images/wyroby/tort.webp',                 cat:'torty',       cap:'Tort' },
+  { src:'images/wyroby/tort.webp',                 cat:'torty',       cap:'Tort okolicznościowy – realizacja 4' },
   // Ciasta
   { src:'images/cukiernicze/sernikwkratke_nagrodzony.webp', cat:'cukiernicze', cap:'Sernik w kratkę – nagrodzony' },
   { src:'images/cukiernicze/cukiernicze1.webp',    cat:'cukiernicze', cap:'Wyroby cukiernicze' },
@@ -110,8 +125,8 @@ const PHOTOS = [
 let activeCat = 'all', visible = [], lbIdx = 0;
 
 function showCat(cat, btn) {
-  document.querySelectorAll('.gtab').forEach(t => t.classList.remove('on'));
-  btn.classList.add('on');
+  document.querySelectorAll('.gtab').forEach(t => {t.classList.remove('on');t.setAttribute('aria-pressed','false')});
+  btn.classList.add('on'); btn.setAttribute('aria-pressed','true');
   activeCat = cat;
   renderGallery();
 }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeria | Pasieka Dobra Pszczoła</title>
+  <meta name="description" content="Zdjęcia pasieki, miodów, nagród i pracy przy ulach w Małyszynie Dolnym.">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +38,18 @@
     @media(max-width:700px) { .masonry { columns:2; } }
     @media(max-width:440px) { .masonry { columns:1; } }
   </style>
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#3B1F0A">
+  <link rel="canonical" href="https://dobrapszczola.netlify.app/galeria.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Pasieka Dobra Pszczoła i Wanilia i Migdały">
+  <meta property="og:title" content="Galeria | Pasieka Dobra Pszczoła">
+  <meta property="og:description" content="Zdjęcia pasieki, miodów, nagród i pracy przy ulach w Małyszynie Dolnym.">
+  <meta property="og:url" content="https://dobrapszczola.netlify.app/galeria.html">
+  <meta property="og:image" content="https://dobrapszczola.netlify.app/images/pszczoly/ramka.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/rebuild.css">
 </head>
 <body>
 <div id="nav-container"></div>
@@ -50,11 +63,11 @@
 
 <section class="section">
   <div class="gallery-tabs">
-    <button class="gtab on" onclick="showCat('all',this)">Wszystkie</button>
-    <button class="gtab" onclick="showCat('miody',this)">🍯 Miody</button>
-    <button class="gtab" onclick="showCat('pszczoly',this)">🐝 Pszczoły i ule</button>
-    <button class="gtab" onclick="showCat('nagrody',this)">🏆 Nagrody</button>
-    <button class="gtab" onclick="showCat('warsztaty',this)">🎓 Warsztaty</button>
+    <button type="button" class="gtab on" aria-pressed="true" onclick="showCat('all',this)">Wszystkie</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('miody',this)">🍯 Miody</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('pszczoly',this)">🐝 Pszczoły i ule</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('nagrody',this)">🏆 Nagrody</button>
+    <button type="button" class="gtab" aria-pressed="false" onclick="showCat('warsztaty',this)">🎓 Warsztaty</button>
   </div>
 
   <div class="masonry" id="gallery-grid"></div>
@@ -81,10 +94,11 @@ document.getElementById('footer-container').innerHTML = getFooterHTML('images/lo
 document.getElementById('checkout-container').innerHTML = getCheckoutModalHTML();
 
 const PHOTOS = [
+  { src:'images/facebook/pole-gryki-facebook.svg', cat:'pszczoly', cap:'Kwitnące pole gryki przy Puszczy Iłżeckiej – zdjęcie z Facebooka Pasieki' },
   // Miody
   { src:'images/miody/miody.webp',               cat:'miody',    cap:'Nasze miody' },
   { src:'images/miody/gryczany.webp',             cat:'miody',    cap:'Miód gryczany – najlepszy w województwie' },
-  { src:'images/miody/spadziowyiglasty.webp',     cat:'miody',    cap:'Miód spadziowy iglasty – Złoto MTP Poznań' },
+  { src:'images/miody/spadziowoiglasty.webp',     cat:'miody',    cap:'Miód spadziowy iglasty – Złoto MTP Poznań' },
   { src:'images/miody/lipowy.webp',                cat:'miody',    cap:'Miód lipowy' },
   { src:'images/miody/akacjowy.webp',             cat:'miody',    cap:'Miód akacjowy' },
   { src:'images/miody/zpylkiemipropolisem.webp',  cat:'miody',    cap:'Kremowany z pyłkiem i propolisem' },
@@ -97,20 +111,20 @@ const PHOTOS = [
   { src:'images/pszczoly/ramka.webp',             cat:'pszczoly', cap:'Plaster pełen miodu' },
   { src:'images/pszczoly/a5fe6798-9b11-497a-a287-baf3a48cb78d.webp', cat:'pszczoly', cap:'Przy ulach' },
   // Nagrody
-  { src:'images/nagrody/perla2023.webp',          cat:'nagrody',  cap:'Perła 2023 – najważniejsza nagroda kulinarna' },
+  { src:'images/nagrody/perla2023.webp',          cat:'nagrody',  cap:'Perła 2023 za miód wielokwiatowy wiosenny' },
   { src:'images/nagrody/perla2023_1.webp',         cat:'nagrody',  cap:'Perła 2023' },
   { src:'images/nagrody/medale.webp',              cat:'nagrody',  cap:'Nasze medale i wyróżnienia' },
-  { src:'images/nagrody/dyplom.webp',             cat:'nagrody',  cap:'Dyplom' },
-  { src:'images/nagrody/dyplom2.webp',            cat:'nagrody',  cap:'Dyplom' },
-  { src:'images/nagrody/dyplom3.webp',             cat:'nagrody',  cap:'Dyplom' },
-  { src:'images/nagrody/dyplom4.webp',             cat:'nagrody',  cap:'Dyplom' },
+  { src:'images/nagrody/dyplom.webp',             cat:'nagrody',  cap:'Dyplom i wyróżnienie Pasieki Dobra Pszczoła (1)' },
+  { src:'images/nagrody/dyplom2.webp',            cat:'nagrody',  cap:'Dyplom i wyróżnienie Pasieki Dobra Pszczoła (2)' },
+  { src:'images/nagrody/dyplom3.webp',             cat:'nagrody',  cap:'Dyplom i wyróżnienie Pasieki Dobra Pszczoła (3)' },
+  { src:'images/nagrody/dyplom4.webp',             cat:'nagrody',  cap:'Dyplom i wyróżnienie Pasieki Dobra Pszczoła (4)' },
   { src:'images/nagrody/dyplom_smaki_2024.webp',   cat:'nagrody',  cap:'Dyplom Smaki Regionów 2024' },
   { src:'images/nagrody/smaki_regionow_2024.webp', cat:'nagrody',  cap:'Smaki Regionów 2024' },
   { src:'images/nagrody/kulinarnedziedzictwo_smakiregionow_miodspadziowyzespadzidzrzewiglastych.webp', cat:'nagrody', cap:'Kulinarne Dziedzictwo – miód spadziowy' },
   { src:'images/nagrody/swietokrzyskakuzniasmakow.webp', cat:'nagrody', cap:'Świętokrzyska Kuźnia Smaków' },
   // Warsztaty
   { src:'images/warsztaty/1988d977-0355-4945-adc0-06a201a8d482.webp', cat:'warsztaty', cap:'Warsztaty pszczelarskie' },
-  { src:'images/warsztaty/e140b256-6961-411c-bf8f-840140a3fa6d.webp', cat:'warsztaty', cap:'Warsztaty dla dzieci' },
+  { src:'images/warsztaty/e140b256-6961-411c-bf8f-840140a3fa6d.webp', cat:'warsztaty', cap:'Warsztaty pszczelarskie' },
 ];
 
 let activeCat = 'all';
@@ -118,8 +132,8 @@ let visible = [];
 let lbIdx = 0;
 
 function showCat(cat, btn) {
-  document.querySelectorAll('.gtab').forEach(t => t.classList.remove('on'));
-  btn.classList.add('on');
+  document.querySelectorAll('.gtab').forEach(t => {t.classList.remove('on');t.setAttribute('aria-pressed','false')});
+  btn.classList.add('on'); btn.setAttribute('aria-pressed','true');
   activeCat = cat;
   renderGallery();
 }

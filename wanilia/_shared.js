@@ -13,6 +13,11 @@ function waniliaNav(activePage) {
     `<li><a href="${p.href}"${p.href === activePage ? ' class="active"' : ''}>${p.label}</a></li>`
   ).join('');
   return `
+  <div class="brand-switch" aria-label="Wybór marki">
+    <span>Jedno gospodarstwo, dwie marki:</span>
+    <a href="../index.html">🐝 Pasieka</a>
+    <a class="wanilia-link" href="index.html" aria-current="page">🎂 Wanilia i Migdały</a>
+  </div>
   <nav class="nav" id="main-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo" style="gap:0;">
@@ -36,7 +41,7 @@ function waniliaFooter() {
       <div class="footer-brand">
         <img src="images/logo-wanilia.png" alt="Wanilia i Migdały"
              style="height:56px;width:auto;background:#fff;border-radius:10px;padding:7px 14px;margin-bottom:14px;display:block;">
-        <p>Ciasta, torty i wyroby garmażeryjne<br>z naturalnych składników własnego gospodarstwa.</p>
+        <p>Ciasta, torty i wyroby garmażeryjne<br>z domowych receptur.</p>
         <p style="margin-top:10px;font-size:0.78rem;color:rgba(255,255,255,0.45);">RHD WNI: 26113513</p>
       </div>
       <div class="footer-col">
@@ -60,7 +65,8 @@ function waniliaFooter() {
         <p>📍 Małyszyn Dolny 20<br>27-220 Mirzec<br>Gmina Mirzec</p>
         <a href="tel:533863133">📞 533 863 133</a>
         <a href="mailto:dobrapszczola@o2.pl">✉ dobrapszczola@o2.pl</a>
-        <a href="https://www.facebook.com/pasiekadobrapszczola" target="_blank" rel="noopener">📘 Facebook</a>
+        <a href="https://facebook.com/profile.php?id=100063479624807" target="_blank" rel="noopener">📘 Facebook Wanilii i Migdałów</a>
+        <a href="https://www.facebook.com/pasiekadobrapszczola/" target="_blank" rel="noopener">📘 Facebook Pasieki</a>
       </div>
     </div>
     <div class="footer-bottom">
