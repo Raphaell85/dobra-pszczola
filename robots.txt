@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dobrapszczola.netlify.app/sitemap.xml
