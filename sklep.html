@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sklep | Pasieka Dobra Pszczoła – miody i produkty pszczele</title>
-  <meta name="description" content="Miody i produkty pszczele Pasieki Dobra Pszczoła z cenami i gramaturami. Sprawdź dostępność sezonowych odmian telefonicznie.">
+  <title>Katalog produktów | Pasieka Dobra Pszczoła – sprzedaż internetowa wkrótce</title>
+  <meta name="description" content="Katalog miodów i produktów pszczelich Pasieki Dobra Pszczoła z cenami poglądowymi. Sprzedaż internetowa będzie dostępna wkrótce; zamówienia telefonicznie i e-mailowo.">
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Pasieka Dobra Pszczoła i Wanilia i Migdały">
   <meta property="og:title" content="Sklep | Pasieka Dobra Pszczoła – miody i produkty pszczele">
-  <meta property="og:description" content="Miody i produkty pszczele Pasieki Dobra Pszczoła z cenami i gramaturami. Sprawdź dostępność sezonowych odmian telefonicznie.">
+  <meta property="og:description" content="Katalog miodów i produktów pszczelich Pasieki Dobra Pszczoła z cenami poglądowymi. Sprzedaż internetowa będzie dostępna wkrótce; zamówienia telefonicznie i e-mailowo.">
   <meta property="og:url" content="https://dobrapszczola.netlify.app/sklep.html">
   <meta property="og:image" content="https://dobrapszczola.netlify.app/images/miody/miody.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -69,16 +69,15 @@
 
 <div style="background:linear-gradient(135deg,var(--brown),#2d1506);padding:72px 24px 52px;text-align:center;position:relative;overflow:hidden;">
   <div style="position:absolute;right:3%;top:50%;transform:translateY(-50%);font-size:14rem;opacity:0.04;line-height:1;">🍯</div>
-  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);color:#fff;margin-bottom:12px;">🍯 Sklep</h1>
-  <p style="color:rgba(255,255,255,0.68);max-width:480px;margin:0 auto;">Naturalne miody i produkty pszczele prosto od pszczelarza</p>
+  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);color:#fff;margin-bottom:12px;">🍯 Katalog produktów</h1>
+  <p style="color:rgba(255,255,255,0.82);max-width:680px;margin:0 auto;">Naturalne miody i produkty pszczele prosto od pszczelarza. <strong>Sprzedaż internetowa będzie dostępna wkrótce</strong> – na razie zamawiaj telefonicznie lub e-mailowo.</p>
   <div style="width:60px;height:4px;background:var(--gold);border-radius:2px;margin:20px auto 0;"></div>
 </div>
 
-<div class="ship-band">
-  🚚 Darmowa dostawa od 150 zł <span>|</span>
-  📦 Wysyłka kurierem InPost <span>|</span>
-  🔒 Bezpieczna płatność kartą / BLIK (Stripe) <span>|</span>
-  ⏱ Realizacja 2–3 dni robocze
+<div class="ship-band sale-soon-band">
+  <strong>Sprzedaż internetowa będzie dostępna wkrótce</strong> <span>|</span>
+  Ceny w katalogu są poglądowe <span>|</span>
+  Zamówienia: <a href="tel:609239345">609 239 345</a> / <a href="mailto:dobrapszczola@o2.pl">dobrapszczola@o2.pl</a>
 </div>
 
 <section class="section" style="padding-top:44px;">
@@ -96,7 +95,7 @@
         <button type="button" class="chip" data-a="1" aria-pressed="false">Tylko nagradzane 🏆</button>
       </div>
       <div class="sidebar-tel">
-        <p>Wolisz zamówić telefonicznie?</p>
+        <p>Zamów telefonicznie lub e-mailowo. Odbiór i możliwy dowóz ustalamy indywidualnie.</p>
         <a href="tel:609239345">📞 609 239 345</a>
       </div>
     </aside>
@@ -118,7 +117,7 @@
 
 <section class="rebuild-section alt" id="sezonowe"><div class="rebuild-inner">
 <h2>Dostępność sezonowa i porównanie gramatur</h2>
-<p class="intro">Miód wielokwiatowy wiosenny z Perłą 2023 oraz pyłek pszczeli bywają dostępne poza stałą listą sklepu. Ich zapasy zależą od sezonu, dlatego aktualną dostępność potwierdź telefonicznie: <a href="tel:609239345">609 239 345</a>.</p>
+<p class="intro">Miód wielokwiatowy wiosenny z Perłą 2023 oraz pyłek pszczeli bywają dostępne poza stałą listą katalogu. Ich zapasy zależą od sezonu, dlatego aktualną dostępność potwierdź telefonicznie: <a href="tel:609239345">609 239 345</a>.</p>
 <div class="card-grid">
 <article class="info-card"><h3>Wielokwiatowy wiosenny</h3><p>Produkt nagrodzony Perłą 2023. Zapytaj o bieżące zapasy i możliwość rezerwacji.</p></article>
 <article class="info-card"><h3>Pyłek pszczeli</h3><p>Dostępność sezonowa. Zapytaj o gramaturę, cenę i termin odbioru.</p></article>
@@ -129,8 +128,6 @@
 
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
-<script src="https://js.stripe.com/v3/"></script>
-<script src="js/stripe.js"></script>
 <script>
 document.getElementById('nav-container').innerHTML = getNavHTML('images/logo-pasieka.png');
 document.getElementById('footer-container').innerHTML = getFooterHTML('images/logo-pasieka.png');
@@ -254,7 +251,7 @@ function renderShop() {
               <span>${v.label}</span>${v.label.endsWith(' g') ? `<small>${(v.price/parseInt(v.label)*100).toFixed(2).replace('.',',')} zł / 100 g</small>` : '<small>masa netto do potwierdzenia</small>'}
             </div>`).join('')}
         </div>
-        <button class="btn-add" onclick="doAdd('${p.id}')">🛒 Dodaj do koszyka</button>
+        <button class="btn-add" onclick="doAdd('${p.id}')">📝 Dodaj do listy</button>
       </div>
     </div>`).join('');
 }

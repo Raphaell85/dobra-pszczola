@@ -53,6 +53,10 @@ function waniliaFooter() {
         <a href="../wydarzenia.html">Wydarzenia</a>
         <a href="nagrody.html">Nagrody</a>
         <a href="kontakt.html">Kontakt / Zamów</a>
+        <a href="../jak-kupic.html">Jak kupić</a>
+        <a href="../warsztaty-degustacje.html">Warsztaty i degustacje</a>
+        <a href="../zestawy-wspolpraca.html">Zestawy i współpraca</a>
+        <a href="../faq.html">FAQ</a>
       </div>
       <div class="footer-col">
         <h4>Oferta</h4>
