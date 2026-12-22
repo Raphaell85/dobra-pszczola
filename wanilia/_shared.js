@@ -19,12 +19,13 @@ function waniliaNav(activePage) {
     <a href="../index.html">🐝 Pasieka</a>
     <a class="wanilia-link" href="index.html" aria-current="page">🎂 Wanilia i Migdały</a>
   </div>
-  <nav class="nav" id="main-nav">
+  <nav class="nav nav-wanilia" id="main-nav" aria-label="Nawigacja Wanilii i Migdałów">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo" style="gap:0;">
+      <a href="index.html" class="nav-logo">
         <img src="images/logo-wanilia.png" alt="Wanilia i Migdały"
              style="height:46px;width:auto;object-fit:contain;
                     background:rgba(255,255,255,0.93);border-radius:10px;padding:5px 10px;">
+        <span class="nav-brand-name">Wanilia i Migdały<small>Torty i ciasta • Perła 2025</small></span>
       </a>
       <ul class="nav-links" id="nav-links">
         ${links}

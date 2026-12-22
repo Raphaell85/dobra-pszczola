@@ -10,12 +10,13 @@ function getNavHTML(logoPath, waniliaLogoPath) {
     <a href="${isWanilia ? '../index.html' : 'index.html'}" ${!isWanilia ? 'aria-current="page"' : ''}>🐝 Pasieka</a>
     <a class="wanilia-link" href="${isWanilia ? 'index.html' : 'wanilia/index.html'}" ${isWanilia ? 'aria-current="page"' : ''}>🎂 Wanilia i Migdały</a>
   </div>
-  <nav class="nav" id="main-nav">
+  <nav class="nav" id="main-nav" aria-label="Nawigacja Pasieki Dobra Pszczoła">
     <div class="nav-inner">
 
       <a href="${isWanilia ? '../index.html' : 'index.html'}" class="nav-logo">
         <img src="${logoPath}" alt="Pasieka Dobra Pszczoła – logo"
              style="height:52px;width:auto;object-fit:contain;">
+        <span class="nav-brand-name">Pasieka Dobra Pszczoła<small>Miody • Perła 2023</small></span>
       </a>
 
       <ul class="nav-links" id="nav-links">
