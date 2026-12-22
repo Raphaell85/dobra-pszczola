@@ -51,7 +51,7 @@ function getNavHTML(logoPath, waniliaLogoPath) {
   </style>
   <div class="mobile-callbar" aria-label="Szybki kontakt">
     <a class="call" href="tel:${isWanilia ? '533863133' : '609239345'}">📞 Zadzwoń do nas</a>
-    <a class="buy" href="${isWanilia ? 'oferta.html' : 'sklep.html'}">${isWanilia ? '🎂 Zamów tort' : '🍯 Kup miód'}</a>
+    <a class="buy" href="${isWanilia ? 'oferta.html' : 'sklep.html'}">${isWanilia ? '🎂 Zamów wypieki' : '🍯 Kup miód'}</a>
   </div>
   <!-- Cart Drawer -->
   <div class="cart-overlay" id="cart-overlay"></div>

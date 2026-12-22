@@ -43,7 +43,7 @@ function waniliaNav(activePage) {
   </style>
   <div class="mobile-callbar" aria-label="Szybki kontakt">
     <a class="call" href="tel:533863133">📞 Zadzwoń do nas</a>
-    <a class="buy" href="oferta.html">🎂 Zamów tort</a>
+    <a class="buy" href="oferta.html">🎂 Zamów wypieki</a>
   </div>
 `;
 }
