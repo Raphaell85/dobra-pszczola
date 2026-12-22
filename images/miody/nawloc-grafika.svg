@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" role="img" aria-label="Grafika poglądowa kwitnącej nawłoci">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7d2"/><stop offset="1" stop-color="#f7df8e"/></linearGradient></defs>
+<rect width="800" height="550" fill="url(#bg)"/>
+<circle cx="665" cy="95" r="62" fill="#fbbf24" opacity=".85"/>
+<path d="M0 470c150-55 260-35 400-8s260 28 400-22v110H0z" fill="#65a30d" opacity=".55"/>
+<g stroke="#4d7c0f" stroke-width="9" stroke-linecap="round"><path d="M250 505V235"/><path d="M400 515V180"/><path d="M550 505V250"/></g>
+<g fill="#facc15" stroke="#ca8a04" stroke-width="2">
+<circle cx="250" cy="205" r="34"/><circle cx="215" cy="245" r="27"/><circle cx="288" cy="245" r="27"/><circle cx="250" cy="285" r="24"/>
+<circle cx="400" cy="145" r="42"/><circle cx="355" cy="190" r="32"/><circle cx="448" cy="190" r="32"/><circle cx="400" cy="235" r="29"/>
+<circle cx="550" cy="220" r="34"/><circle cx="512" cy="260" r="27"/><circle cx="590" cy="260" r="27"/><circle cx="550" cy="300" r="24"/></g>
+<g fill="#65a30d"><path d="M250 390c-58-8-92-42-104-92 52 6 88 38 104 92zm150-35c58-8 92-42 104-92-52 6-88 38-104 92zm150 55c-52-6-84-36-96-82 47 5 80 34 96 82z"/></g>
+<text x="400" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#4d5b16">Grafika poglądowa: kwitnąca nawłoć</text>
+</svg>
