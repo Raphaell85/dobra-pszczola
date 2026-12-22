@@ -159,19 +159,21 @@
         </div>
         <div class="form-group">
           <label>Wiadomość *</label>
-          <textarea id="c-message" placeholder="Dzień dobry, chciałbym/chciałabym zapytać o..." required></textarea>
+          <textarea id="c-message" placeholder="Dzień dobry, chciałbym/chciałabym zapytać o..." required maxlength="5000"></textarea>
+          <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" id="pasieka-bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <p style="font-size:0.78rem;color:#7a5c35">Wysyłając formularz, wyrażasz zgodę na przetwarzanie podanych danych wyłącznie w celu odpowiedzi na wiadomość.</p>
         </div>
 
         <button class="send-btn" id="send-btn" onclick="sendContactForm()">
           📨 Wyślij wiadomość
         </button>
 
-        <div class="msg-ok" id="msg-ok">
+        <div class="msg-ok" id="msg-ok" role="status" aria-live="polite">
           <h4>✅ Wiadomość wysłana!</h4>
           <p>Dziękujemy za kontakt. Odpiszemy do 24 godzin.<br>
              W pilnych sprawach zadzwoń: <strong>609 239 345</strong></p>
         </div>
-        <div class="msg-err" id="msg-err">
+        <div class="msg-err" id="msg-err" role="alert" aria-live="assertive">
           ❌ Wystąpił błąd. Spróbuj ponownie lub napisz bezpośrednio na
           <a href="mailto:dobrapszczola@o2.pl">dobrapszczola@o2.pl</a>
         </div>
@@ -217,7 +219,7 @@
 <form name="pasieka-contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field">
   <input name="name"><input name="email"><input name="phone">
-  <input name="subject"><textarea name="message"></textarea>
+  <input name="subject"><input name="brand"><textarea name="message"></textarea>
 </form>
 
 <script src="js/layout.js"></script>
@@ -230,63 +232,32 @@ document.getElementById('footer-container').innerHTML = getFooterHTML('images/lo
 document.getElementById('checkout-container').innerHTML = getCheckoutModalHTML();
 
 async function sendContactForm() {
-  const name    = document.getElementById('c-name').value.trim();
-  const email   = document.getElementById('c-email').value.trim();
-  const message = document.getElementById('c-message').value.trim();
-
-  if (!name || !email || !message) {
-    alert('Proszę wypełnić wymagane pola: imię i nazwisko, e-mail oraz wiadomość.');
-    return;
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const message=document.getElementById('c-message').value.trim();
+  const errEl=document.getElementById('msg-err'), okEl=document.getElementById('msg-ok');
+  errEl.style.display='none'; okEl.style.display='none';
+  if(name.length<2||message.length<5){errEl.textContent='Uzupełnij imię i nazwisko oraz treść wiadomości.';errEl.style.display='block';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){errEl.textContent='Podaj prawidłowy adres e-mail.';errEl.style.display='block';return;}
+  const btn=document.getElementById('send-btn');
+  btn.disabled=true; btn.textContent='⏳ Wysyłanie...';
+  const payload={name,email,phone:document.getElementById('c-phone').value.trim(),subject:document.getElementById('c-subject').value,message,brand:'pasieka','bot-field':document.getElementById('pasieka-bot-field').value};
+  let sent=false;
+  try{
+    const res=await fetch('/.netlify/functions/send-contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(res.ok) sent=true;
+  }catch(_ ){}
+  if(!sent){
+    try{
+      const body=new URLSearchParams({'form-name':'pasieka-contact',name,email,phone:payload.phone,subject:payload.subject,message,brand:'pasieka','bot-field':payload['bot-field']});
+      const res2=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+      if(res2.ok) sent=true;
+    }catch(_ ){}
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert('Proszę podać prawidłowy adres e-mail.');
-    return;
-  }
-
-  const btn = document.getElementById('send-btn');
-  btn.disabled = true;
-  btn.textContent = '⏳ Wysyłanie...';
-
-  const payload = {
-    name, email,
-    phone:   document.getElementById('c-phone').value,
-    subject: document.getElementById('c-subject').value,
-    message,
-    brand: 'pasieka'
-  };
-
-  try {
-    // 1. Try Netlify Function
-    const res = await fetch('/.netlify/functions/send-contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    if (res.ok) {
-      showSuccess();
-      return;
-    }
-  } catch (_) {}
-
-  // 2. Fallback: Netlify Forms
-  try {
-    const fd = new FormData();
-    fd.append('form-name', 'pasieka-contact');
-    fd.append('name', name);
-    fd.append('email', email);
-    fd.append('phone', payload.phone);
-    fd.append('subject', payload.subject);
-    fd.append('message', message);
-
-    const res2 = await fetch('/', { method: 'POST', body: fd });
-    if (res2.ok) { showSuccess(); return; }
-  } catch (_) {}
-
-  // 3. Fallback: mailto
-  window.location.href =
-    `mailto:dobrapszczola@o2.pl?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent('Od: '+name+'\nEmail: '+email+'\nTel: '+payload.phone+'\n\n'+message)}`;
-  showSuccess();
+  if(sent){ showSuccess(); return; }
+  btn.disabled=false; btn.textContent='📨 Wyślij wiadomość';
+  errEl.innerHTML='❌ Nie udało się wysłać wiadomości. Zadzwoń: <a href="tel:609239345"><strong>609 239 345</strong></a> albo napisz bezpośrednio na <a href="mailto:dobrapszczola@o2.pl">dobrapszczola@o2.pl</a>. Treść formularza została zachowana.';
+  errEl.style.display='block';
 }
 
 function showSuccess() {

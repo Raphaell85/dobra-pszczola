@@ -1,108 +1,64 @@
 // functions/send-contact.js
-// Direct form handler — works on Netlify with env vars
-// Set in Netlify Dashboard > Site settings > Environment variables:
-//   EMAIL_USER  = your Gmail address (e.g. twojmail@gmail.com)
-//   EMAIL_PASS  = Gmail App Password (16-char, from myaccount.google.com/apppasswords)
-//   OWNER_EMAIL = dobrapszczola@o2.pl
-
+// Formularz kontaktowy Pasieki i Wanilii i Migdałów.
+// Netlify > Site settings > Environment variables:
+//   EMAIL_USER, EMAIL_PASS (hasło aplikacji), OWNER_EMAIL (domyślnie dobrapszczola@o2.pl)
+// Opcjonalnie własny SMTP: SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, FROM_EMAIL.
+// Bez EMAIL_USER/EMAIL_PASS funkcja zwraca 503, a strona używa Netlify Forms.
 const nodemailer = require('nodemailer');
-
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = (s, max) => String(s ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+const json = (statusCode, obj) => ({ statusCode, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, body: JSON.stringify(obj) });
+function transportConfig() {
+  const user = process.env.SMTP_USER || process.env.EMAIL_USER;
+  const pass = process.env.SMTP_PASS || process.env.EMAIL_PASS;
+  if (!user || !pass) return null;
+  if (process.env.SMTP_HOST) return { host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 465), secure: String(process.env.SMTP_SECURE || 'true') === 'true', auth: { user, pass } };
+  return { service: 'gmail', auth: { user, pass } };
+}
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Method Not Allowed' };
+  if (event.httpMethod === 'GET') {
+    return json(200, { ok: true, configured: Boolean(transportConfig()), ownerEmailSet: Boolean(process.env.OWNER_EMAIL) });
   }
-
+  if (event.httpMethod !== 'POST') return json(405, { error: 'Method Not Allowed' });
+  let data;
+  try { data = JSON.parse(event.body || '{}'); } catch (_) { return json(400, { error: 'Nieprawidłowe dane formularza.' }); }
+  if (data['bot-field'] || data.botField) return json(200, { ok: true, spam: true });
+  const name = clean(data.name, 120);
+  const email = clean(data.email, 160);
+  const phone = clean(data.phone, 40);
+  const subject = clean(data.subject, 160) || 'Nowa wiadomość';
+  const message = String(data.message ?? '').trim().slice(0, 5000);
+  const brandName = data.brand === 'wanilia' ? 'Wanilia i Migdały' : 'Pasieka Dobra Pszczoła';
+  if (name.length < 2) return json(400, { error: 'Podaj imię i nazwisko.' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'Podaj prawidłowy adres e-mail.' });
+  if (message.length < 5) return json(400, { error: 'Wpisz treść wiadomości.' });
+  if ((message.match(/https?:\/\//gi) || []).length > 5) return json(400, { error: 'Wiadomość zawiera zbyt wiele linków.' });
+  const cfg = transportConfig();
+  if (!cfg) return json(503, { error: 'not_configured' });
+  const ownerEmail = process.env.OWNER_EMAIL || 'dobrapszczola@o2.pl';
+  const fromEmail = process.env.FROM_EMAIL || cfg.auth.user;
+  const transporter = nodemailer.createTransport(cfg);
   try {
-    const { name, email, phone, subject, message, brand } = JSON.parse(event.body);
-
-    if (!name || !email || !message) {
-      return { statusCode: 400, body: JSON.stringify({ error: 'Brakuje wymaganych pól' }) };
-    }
-
-    const brandName = brand === 'wanilia' ? 'Wanilia i Migdały' : 'Pasieka Dobra Pszczoła';
-    const ownerEmail = process.env.OWNER_EMAIL || 'dobrapszczola@o2.pl';
-
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
-
-    // ── E-mail do właściciela ────────────────────────────────
     await transporter.sendMail({
-      from: `"Formularz – ${brandName}" <${process.env.EMAIL_USER}>`,
+      from: `"Formularz – ${brandName}" <${fromEmail}>`,
       to: ownerEmail,
       replyTo: email,
-      subject: `📩 ${brandName}: ${subject || 'Nowa wiadomość'} – od ${name}`,
-      html: `
-        <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;">
-          <div style="background:#3B1F0A;padding:22px 28px;border-radius:12px 12px 0 0;">
-            <h2 style="color:#F5C842;margin:0;font-size:1.3rem;">${brandName}</h2>
-            <p style="color:rgba(255,255,255,0.65);margin:4px 0 0;font-size:0.85rem;">Nowa wiadomość z formularza kontaktowego</p>
-          </div>
-          <div style="background:#fdf8ee;padding:24px 28px;border:1px solid #e8d8c0;border-radius:0 0 12px 12px;">
-            <table style="width:100%;border-collapse:collapse;">
-              <tr><td style="padding:6px 0;font-weight:bold;width:120px;color:#5a3d1e;">Imię:</td><td style="padding:6px 0;">${name}</td></tr>
-              <tr><td style="padding:6px 0;font-weight:bold;color:#5a3d1e;">E-mail:</td><td style="padding:6px 0;"><a href="mailto:${email}" style="color:#D4A017;">${email}</a></td></tr>
-              <tr><td style="padding:6px 0;font-weight:bold;color:#5a3d1e;">Telefon:</td><td style="padding:6px 0;">${phone || '–'}</td></tr>
-              <tr><td style="padding:6px 0;font-weight:bold;color:#5a3d1e;">Temat:</td><td style="padding:6px 0;">${subject || '–'}</td></tr>
-            </table>
-            <div style="margin-top:16px;padding:16px;background:#fff;border-radius:8px;border-left:4px solid #D4A017;">
-              <strong style="color:#3B1F0A;">Wiadomość:</strong>
-              <p style="margin-top:8px;white-space:pre-wrap;color:#5a3d1e;">${message}</p>
-            </div>
-            <p style="margin-top:16px;font-size:0.8rem;color:#9a7a5a;">
-              Możesz odpowiedzieć bezpośrednio na tę wiadomość (reply-to: ${email})
-            </p>
-          </div>
-        </div>
-      `,
+      subject: `[${brandName}] ${subject} – od ${name}`,
+      text: [`Marka: ${brandName}`, `Imię i nazwisko: ${name}`, `E-mail zwrotny: ${email}`, `Telefon: ${phone || '–'}`, `Temat: ${subject}`, '', message].join('\n'),
+      html: `<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto"><div style="background:#3B1F0A;padding:22px 28px;border-radius:12px 12px 0 0"><h2 style="color:#F5C842;margin:0">${esc(brandName)}</h2><p style="color:rgba(255,255,255,.65);margin:4px 0 0;font-size:.85rem">Nowa wiadomość z formularza kontaktowego</p></div><div style="background:#fdf8ee;padding:24px 28px;border:1px solid #e8d8c0;border-radius:0 0 12px 12px"><p><strong>Imię i nazwisko:</strong> ${esc(name)}<br><strong>E-mail zwrotny:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a><br><strong>Telefon:</strong> ${esc(phone || '–')}<br><strong>Temat:</strong> ${esc(subject)}</p><div style="margin-top:16px;padding:16px;background:#fff;border-radius:8px;border-left:4px solid #D4A017"><strong>Wiadomość:</strong><p style="white-space:pre-wrap">${esc(message)}</p></div><p style="font-size:.8rem;color:#9a7a5a">Odpowiedz bezpośrednio na tę wiadomość – trafi do nadawcy (${esc(email)}).</p></div></div>`,
     });
-
-    // ── Auto-odpowiedź do nadawcy ────────────────────────────
-    await transporter.sendMail({
-      from: `"${brandName}" <${process.env.EMAIL_USER}>`,
-      to: email,
-      subject: `✅ Otrzymaliśmy Twoją wiadomość – ${brandName}`,
-      html: `
-        <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;">
-          <div style="background:#3B1F0A;padding:22px 28px;border-radius:12px 12px 0 0;">
-            <h2 style="color:#F5C842;margin:0;">${brandName}</h2>
-          </div>
-          <div style="background:#fdf8ee;padding:24px 28px;border:1px solid #e8d8c0;border-radius:0 0 12px 12px;">
-            <p>Drogi/a <strong>${name}</strong>,</p>
-            <p>Dziękujemy za kontakt! Odpiszemy najszybciej jak to możliwe – zwykle w ciągu 24 godzin.</p>
-            <div style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;border:1px solid #e8d8c0;">
-              <strong style="color:#3B1F0A;">Twoja wiadomość:</strong>
-              <p style="color:#7a5c35;margin-top:8px;font-style:italic;">"${message.substring(0,200)}${message.length>200?'...':''}"</p>
-            </div>
-            <p>W pilnych sprawach prosimy o kontakt telefoniczny:</p>
-            <ul style="color:#5a3d1e;">
-              <li>📞 Pasieka Dobra Pszczoła: <a href="tel:609239345" style="color:#D4A017;">609 239 345</a></li>
-              <li>📞 Wanilia i Migdały: <a href="tel:533863133" style="color:#D4A017;">533 863 133</a></li>
-            </ul>
-            <p style="margin-top:20px;">Pozdrawiamy serdecznie,<br>
-            <strong>Małgorzata i Rafał Zacharscy</strong><br>
-            <span style="color:#9a7a5a;font-size:0.85rem;">Pasieka Dobra Pszczoła • Wanilia i Migdały<br>
-            Małyszyn Dolny 20, 27-220 Mirzec</span></p>
-          </div>
-        </div>
-      `,
-    });
-
-    return {
-      statusCode: 200,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ok: true }),
-    };
-
   } catch (err) {
-    console.error('send-contact error:', err);
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: err.message }),
-    };
+    console.error('send-contact: wysyłka do właściciela nieudana:', err && err.code ? err.code : 'error');
+    return json(502, { error: 'send_failed' });
   }
+  try {
+    await transporter.sendMail({
+      from: `"${brandName}" <${fromEmail}>`, to: email,
+      subject: `Otrzymaliśmy Twoją wiadomość – ${brandName}`,
+      text: `Dziękujemy za kontakt, ${name}.\n\nOtrzymaliśmy Twoją wiadomość i odpiszemy najszybciej, jak to możliwe. W pilnych sprawach zadzwoń: Pasieka 609 239 345, Wanilia i Migdały 533 863 133.\n\nPozdrawiamy,\nMałgorzata i Rafał Zacharscy\nMałyszyn Dolny 20, 27-220 Mirzec`,
+    });
+  } catch (err) {
+    console.error('send-contact: auto-odpowiedź nieudana:', err && err.code ? err.code : 'error');
+  }
+  return json(200, { ok: true });
 };

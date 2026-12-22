@@ -131,19 +131,21 @@
         </div>
         <div class="form-group">
           <label>Wiadomość *</label>
-          <textarea id="wn-message" placeholder="Np. chciałabym zamówić tort urodzinowy na 40 osób, termin: 15 maja. Proszę o kontakt w celu omówienia szczegółów." required></textarea>
+          <textarea id="wn-message" placeholder="Np. chciałabym zamówić tort urodzinowy na 40 osób, termin: 15 maja. Proszę o kontakt w celu omówienia szczegółów." required>
+          <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Nie wypełniaj tego pola<input type="text" id="wanilia-bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <p style="font-size:0.78rem;color:#7a5c35">Wysyłając formularz, wyrażasz zgodę na przetwarzanie podanych danych wyłącznie w celu odpowiedzi na wiadomość.</p></textarea>
         </div>
 
         <button class="send-btn-w" id="wn-send-btn" onclick="sendForm()">
           📨 Wyślij wiadomość
         </button>
 
-        <div class="w-msg-ok" id="wn-msg-ok">
+        <div class="w-msg-ok" id="wn-msg-ok" role="status" aria-live="polite">
           <h4>✅ Wiadomość wysłana!</h4>
           <p>Dziękujemy! Odpiszemy lub zadzwonimy wkrótce.<br>
              W pilnych sprawach: <strong>533 863 133</strong></p>
         </div>
-        <div class="w-msg-err" id="wn-msg-err">
+        <div class="w-msg-err" id="wn-msg-err" role="alert" aria-live="assertive">
           Wystąpił problem. Zadzwoń na <a href="tel:533863133" style="color:var(--pw);font-weight:700;">533 863 133</a>
           lub napisz na <a href="mailto:dobrapszczola@o2.pl" style="color:var(--pw);">dobrapszczola@o2.pl</a>
         </div>
@@ -187,7 +189,7 @@
 <!-- Netlify Forms (ukryty) -->
 <form name="wanilia-contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="name"><input name="email">
-  <input name="phone"><input name="subject"><textarea name="message"></textarea>
+  <input name="phone"><input name="subject"><input name="brand"><textarea name="message"></textarea>
 </form>
 
 <script src="_shared.js"></script>
@@ -197,67 +199,32 @@ document.getElementById('w-footer').innerHTML = waniliaFooter();
 initWanilia();
 
 async function sendForm() {
-  const name    = document.getElementById('wn-name').value.trim();
-  const email   = document.getElementById('wn-email').value.trim();
-  const message = document.getElementById('wn-message').value.trim();
-  const errEl   = document.getElementById('wn-msg-err');
-  const okEl    = document.getElementById('wn-msg-ok');
-
-  errEl.style.display = 'none';
-
-  if (!name || !email || !message) {
-    alert('Proszę wypełnić pola: imię i nazwisko, e-mail oraz wiadomość.');
-    return;
+  const name=document.getElementById('wn-name').value.trim();
+  const email=document.getElementById('wn-email').value.trim();
+  const message=document.getElementById('wn-message').value.trim();
+  const errEl=document.getElementById('wn-msg-err'), okEl=document.getElementById('wn-msg-ok');
+  errEl.style.display='none'; okEl.style.display='none';
+  if(name.length<2||message.length<5){errEl.textContent='Uzupełnij imię i nazwisko oraz treść wiadomości.';errEl.style.display='block';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){errEl.textContent='Podaj prawidłowy adres e-mail.';errEl.style.display='block';return;}
+  const btn=document.getElementById('wn-send-btn');
+  btn.disabled=true; btn.textContent='⏳ Wysyłanie...';
+  const payload={name,email,phone:document.getElementById('wn-phone').value.trim(),subject:document.getElementById('wn-subject').value,message,brand:'wanilia','bot-field':document.getElementById('wanilia-bot-field').value};
+  let sent=false;
+  try{
+    const res=await fetch('/.netlify/functions/send-contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(res.ok) sent=true;
+  }catch(_ ){}
+  if(!sent){
+    try{
+      const body=new URLSearchParams({'form-name':'wanilia-contact',name,email,phone:payload.phone,subject:payload.subject,message,brand:'wanilia','bot-field':payload['bot-field']});
+      const res2=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+      if(res2.ok) sent=true;
+    }catch(_ ){}
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert('Proszę podać prawidłowy adres e-mail.');
-    return;
-  }
-
-  const btn = document.getElementById('wn-send-btn');
-  btn.disabled = true;
-  btn.textContent = '⏳ Wysyłanie...';
-
-  const payload = {
-    name, email,
-    phone:   document.getElementById('wn-phone').value.trim(),
-    subject: document.getElementById('wn-subject').value,
-    message,
-    brand: 'wanilia'
-  };
-
-  // 1. Netlify serverless function (preferred)
-  try {
-    const res = await fetch('/.netlify/functions/send-contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) { showOk(); return; }
-  } catch (_) {}
-
-  // 2. Netlify Forms fallback (no JS required, Netlify handles delivery)
-  try {
-    const fd = new FormData();
-    fd.append('form-name', 'wanilia-contact');
-    fd.append('name', name);
-    fd.append('email', email);
-    fd.append('phone', payload.phone);
-    fd.append('subject', payload.subject);
-    fd.append('message', message);
-    const res2 = await fetch('/', { method: 'POST', body: fd });
-    if (res2.ok) { showOk(); return; }
-  } catch (_) {}
-
-  // 3. Last resort – open email client
-  try {
-    window.open(`mailto:dobrapszczola@o2.pl?subject=${encodeURIComponent('[Wanilia] ' + payload.subject)}&body=${encodeURIComponent('Od: ' + name + '\nEmail: ' + email + '\nTel: ' + payload.phone + '\n\n' + message)}`);
-    showOk();
-  } catch(_) {
-    btn.disabled = false;
-    btn.textContent = '📨 Wyślij wiadomość';
-    errEl.style.display = 'block';
-  }
+  if(sent){ showOk(); return; }
+  btn.disabled=false; btn.textContent='📨 Wyślij wiadomość';
+  errEl.innerHTML='❌ Nie udało się wysłać wiadomości. Zadzwoń: <a href="tel:533863133"><strong>533 863 133</strong></a> albo napisz bezpośrednio na <a href="mailto:dobrapszczola@o2.pl">dobrapszczola@o2.pl</a>. Treść formularza została zachowana.';
+  errEl.style.display='block';
 }
 
 function showOk() {
