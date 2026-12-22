@@ -112,3 +112,20 @@ img,video,iframe{max-width:100%}
 @media(max-width:640px){.w-logo-hero{height:190px;object-fit:cover;object-position:center}}
 
 /* Deploy Preview retry: układ mobilny zweryfikowany lokalnie. */
+
+/* Mówią o nas */
+.press-grid{align-items:stretch}.press-card{display:flex;flex-direction:column;min-width:0}.press-meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px!important;font-size:.82rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}.press-meta time{color:#7a4a00}.press-meta span{color:#6b5840}.press-card h3{line-height:1.25;overflow-wrap:break-word}.press-link{margin-top:auto;padding-top:18px}.press-link a{display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+@media(max-width:860px){.press-grid{grid-template-columns:1fr}.press-card{padding:22px}}
+
+.owner-photo{display:block;width:100%;height:auto;border-radius:14px}
+.gateway-card img.owner-hero{object-position:center 58%}
+.info-card .owner-card-photo{width:100%;height:220px;object-fit:cover;object-position:center 42%;border-radius:12px;margin-bottom:16px;display:block}
+.owner-photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.owner-photo-grid figure{margin:0;min-width:0}
+.owner-photo-grid img{width:100%;height:190px;object-fit:cover;object-position:center 38%;border-radius:12px;display:block}
+.owner-photo-grid figcaption{font-size:.86rem;color:#6b5840;margin-top:7px;line-height:1.35}
+.press-owner-photo{max-width:980px;margin:0 auto 34px}
+.press-owner-photo img{width:100%;max-height:520px;object-fit:cover;object-position:center 34%;border-radius:18px;display:block}
+.press-owner-photo figcaption{color:#6b5840;font-size:.92rem;margin-top:9px;text-align:center}
+@media(max-width:700px){.owner-photo-grid{grid-template-columns:1fr}.owner-photo-grid img{height:auto;max-height:420px;object-fit:contain;background:#f5f0e8}.info-card .owner-card-photo{height:210px}.press-owner-photo img{max-height:360px;object-position:center 30%}}
+.event-card .event-img{width:100%;height:200px;object-fit:cover;object-position:center 35%;display:block}

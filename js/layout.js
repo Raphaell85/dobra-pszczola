@@ -26,6 +26,7 @@ function getNavHTML(logoPath, waniliaLogoPath) {
         <li><a href="${isWanilia ? '../sklep.html' : 'sklep.html'}">Katalog 🍯</a></li>
         <li><a href="${isWanilia ? '../jak-kupic.html' : 'jak-kupic.html'}">Jak kupić</a></li>
                 <li><a href="${isWanilia ? '../wydarzenia.html' : 'wydarzenia.html'}">Wydarzenia</a></li>
+        <li><a href="${isWanilia ? '../mowia-o-nas.html' : 'mowia-o-nas.html'}">Mówią o nas</a></li>
         <li><a href="${isWanilia ? 'index.html' : 'wanilia/index.html'}"
                style="border:1px solid rgba(212,160,23,0.45);border-radius:6px;padding:6px 12px !important;">
           ${isWanilia ? '🐝 Pasieka' : '🎂 Wanilia i Migdały'}
@@ -98,6 +99,7 @@ function getFooterHTML(logoPath) {
         <a href="${base}faq.html">FAQ</a>
         <a href="${base}galeria.html">Galeria</a>
         <a href="${base}wydarzenia.html">Wydarzenia</a>
+        <a href="${base}mowia-o-nas.html">Mówią o nas</a>
         <a href="${base}kontakt.html">Kontakt</a>
       </div>
       <div class="footer-col">
